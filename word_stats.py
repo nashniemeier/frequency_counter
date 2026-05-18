@@ -23,17 +23,63 @@
 # PRETTY SIMPLE!
 #
 
+punc_marks = ['.', ',', ';', '-', ':', '?', '"', '(', ')']
+add = True
+filename = input("Enter the name of a file (include .txt): ")
+
+with open(filename) as f:
+  filedata = f.read()
+  for punc in punc_marks:
+    filedata = filedata.replace(punc, " ")
+    with open(filename, "wt") as wf:
+      wf.write(filedata)
+
 def read_words():
-  with open("words.txt") as f:
+  with open(filename) as f:
+
     for line in f:
       for w in line.split():
         yield w
 
 unique_words = []
+unique_words_indexes = []
 
 for word in read_words():
-  unique_words.append(word.lower())
-  
+
+  for uni_word in unique_words:
+
+    # If this is not a unique word
+
+    if word.lower() == uni_word.lower():
+      unique_words_indexes[unique_words.index(uni_word)] += 1
+      add = False
+      break
+    else :
+      add = True      
+  # If this is a unique word
+
+  if add == True:
+    print(f"We just added a unique word! {word}")
+    unique_words.append(word.lower())
+    unique_words_indexes.append(1)
+
+
+print("\n")
+for uni_word in unique_words:
+  print(f"Unique Word: {uni_word}")
+
+# Now we have all the frequencies listed, let's find the max
+
+max_freq = 0
+best_index = 0
+
+for num in unique_words_indexes:
+  if num > max_freq:
+    max_freq = num
+    best_index = unique_words_indexes.index(num)
+
+print(f"\nThe most frequent word is {unique_words[best_index]}, appearing {max_freq} times")
+
 
 
 # Here's a few other things:
